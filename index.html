@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>John Doe — Photographer & Cinematic Videographer</title>
-    <meta name="description" content="Premium portfolio of John Doe, award-winning photographer and cinematic videographer. Telling stories through the lens." />
+    <title>Munga visuals — Photographer & Cinematic Videographer</title>
+    <meta name="description" content="Premium portfolio of Munga visuals, award-winning photographer and cinematic videographer. Telling stories through the lens." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -116,8 +116,8 @@
             align-items: center;
             gap: 10px;
             padding: 14px 32px;
-            background: transparent;
-            color: var(--red);
+            background: rgb(250, 2, 2);
+            color: white;
             font-weight: 600;
             font-size: 0.9rem;
             border-radius: 50px;
@@ -395,15 +395,15 @@
             justify-content: center;
             overflow: hidden;
         }
-        .hero-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-        }
+       .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url("images/bgg.jpg"); /* Your image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
         .hero-overlay {
             position: absolute;
             top: 0;
@@ -512,29 +512,57 @@
             color: var(--green);
             margin-bottom: 12px;
         }
+/* ========== ABOUT ========== */
 
-        /* ========== ABOUT ========== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-        .about-image {
-            border-radius: var(--radius);
-            overflow: hidden;
-            position: relative;
-            box-shadow: var(--shadow);
-        }
-        .about-image img {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-        .about-image:hover img {
-            transform: scale(1.02);
-        }
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;   /* Portrait ratio */
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* Keeps the face higher in the frame */
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .about-image {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .about-image {
+        aspect-ratio: 3 / 4;
+        border-radius: 18px;
+    }
+}
         .about-image .badge-about {
             position: absolute;
             bottom: 24px;
@@ -1185,78 +1213,6 @@
             font-size: 0.75rem;
         }
 
-        /* ========== FOOTER ========== */
-        footer {
-            background: var(--green-dark);
-            padding: 60px 0 30px;
-            border-top: none;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        .footer-brand .logo {
-            font-size: 1.6rem;
-            margin-bottom: 12px;
-            color: var(--white);
-        }
-        .footer-brand .logo .green {
-            color: #A5D6A7;
-        }
-        .footer-brand p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
-            max-width: 300px;
-            line-height: 1.7;
-        }
-        .footer-col h4 {
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: rgba(255, 255, 255, 0.4);
-        }
-        .footer-col a {
-            display: block;
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.9rem;
-            padding: 4px 0;
-            transition: var(--transition);
-        }
-        .footer-col a:hover {
-            color: var(--white);
-            transform: translateX(4px);
-        }
-        .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            padding-top: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-        .footer-bottom p {
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 0.8rem;
-        }
-        .footer-bottom .socials {
-            display: flex;
-            gap: 16px;
-        }
-        .footer-bottom .socials a {
-            color: rgba(255, 255, 255, 0.3);
-            transition: var(--transition);
-            font-size: 1.1rem;
-        }
-        .footer-bottom .socials a:hover {
-            color: var(--white);
-            transform: translateY(-3px);
-        }
-
         /* ========== WHATSAPP FLOATING ========== */
         .whatsapp-float {
             position: fixed;
@@ -1453,6 +1409,503 @@
                 right: 18px;
             }
         }
+ /* =====================================================
+   FOOTER — PREMIUM STYLES
+===================================================== */
+
+footer {
+    background: var(--green-dark, #1B5E20);
+    color: #fff;
+    padding: 80px 0 30px;
+    border-top: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle top glow */
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #4CAF50, #A5D6A7, #4CAF50, transparent);
+    opacity: 0.6;
+}
+
+/* ===========================
+   FOOTER GRID
+=========================== */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px 40px;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===========================
+   BRAND / LOGO
+=========================== */
+
+.footer-brand .logo {
+    font-family: var(--font-heading, 'Poppins', sans-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #fff;
+    letter-spacing: -0.5px;
+    display: inline-block;
+}
+
+.footer-brand .logo .green {
+    color: #81C784;
+    position: relative;
+}
+
+.footer-brand .logo .green::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #81C784;
+    border-radius: 10px;
+    opacity: 0.4;
+}
+
+.footer-brand p {
+    max-width: 340px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+/* Optional: small tagline badge */
+.footer-brand .tagline {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #81C784;
+    background: rgba(129, 199, 132, 0.12);
+    padding: 4px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(129, 199, 132, 0.15);
+}
+
+/* ===========================
+   FOOTER COLUMN HEADINGS
+=========================== */
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+    position: relative;
+    letter-spacing: 0.3px;
+}
+
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #4CAF50, #81C784);
+    margin-top: 10px;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.footer-col:hover h4::after {
+    width: 60px;
+}
+
+/* ===========================
+   FOOTER LINKS
+=========================== */
+
+.footer-col a {
+    display: block;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    padding: 6px 0;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    padding-left: 0;
+}
+
+.footer-col a::before {
+    content: '›';
+    display: inline-block;
+    margin-right: 8px;
+    color: #81C784;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s ease;
+    font-weight: 700;
+}
+
+.footer-col a:hover {
+    color: #fff;
+    transform: translateX(4px);
+    padding-left: 4px;
+}
+
+.footer-col a:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ===========================
+   SOCIAL ICONS
+=========================== */
+
+.socials {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.socials a {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Social shimmer/hover effect */
+.socials a::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.socials a:hover::after {
+    opacity: 1;
+}
+
+.socials a:hover {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    border-color: transparent;
+}
+
+/* Individual Brand Hover Colors */
+.socials a:nth-child(1):hover {
+    background: #E4405F; /* Instagram */
+    box-shadow: 0 12px 30px rgba(228, 64, 95, 0.35);
+}
+.socials a:nth-child(2):hover {
+    background: #000000; /* TikTok */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.socials a:nth-child(3):hover {
+    background: #1877F2; /* Facebook */
+    box-shadow: 0 12px 30px rgba(24, 119, 242, 0.35);
+}
+.socials a:nth-child(4):hover {
+    background: #FF0000; /* YouTube */
+    box-shadow: 0 12px 30px rgba(255, 0, 0, 0.3);
+}
+.socials a:nth-child(5):hover {
+    background: #0A66C2; /* LinkedIn */
+    box-shadow: 0 12px 30px rgba(10, 102, 194, 0.35);
+}
+.socials a:nth-child(6):hover {
+    background: #1DA1F2; /* Twitter/X */
+    box-shadow: 0 12px 30px rgba(29, 161, 242, 0.35);
+}
+
+/* ===========================
+   FOOTER BOTTOM
+=========================== */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+    letter-spacing: 0.2px;
+}
+
+.footer-bottom p .heart {
+    color: #EF5350;
+    display: inline-block;
+    animation: pulseHeart 2s ease-in-out infinite;
+}
+
+@keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Bottom social icons (smaller version) */
+.footer-bottom .socials {
+    gap: 10px;
+    margin-top: 0;
+}
+
+.footer-bottom .socials a {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.footer-bottom .socials a:hover {
+    transform: translateY(-4px) scale(1.06);
+}
+
+/* ===========================
+   BACK TO TOP BUTTON (inline)
+=========================== */
+
+.footer-bottom .back-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 6px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-bottom .back-top-link:hover {
+    color: #fff;
+    border-color: rgba(129, 199, 132, 0.3);
+    background: rgba(129, 199, 132, 0.08);
+    transform: translateY(-2px);
+}
+
+.footer-bottom .back-top-link i {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.footer-bottom .back-top-link:hover i {
+    transform: translateY(-3px);
+}
+
+/* ===========================
+   TABLET (≤ 991px)
+=========================== */
+
+@media (max-width: 991px) {
+
+    footer {
+        padding: 70px 0 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 30px;
+    }
+
+    .footer-brand .logo {
+        font-size: 1.7rem;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-col h4::after {
+        width: 35px;
+    }
+
+    .footer-col:hover h4::after {
+        width: 50px;
+    }
+}
+
+/* ===========================
+   MOBILE (≤ 768px)
+=========================== */
+
+@media (max-width: 768px) {
+
+    footer {
+        padding: 55px 0 25px;
+        text-align: center;
+    }
+
+    footer::before {
+        width: 80%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .footer-brand .logo {
+        font-size: 1.6rem;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+        margin: 0 auto;
+        font-size: 0.9rem;
+    }
+
+    .footer-brand .tagline {
+        font-size: 0.7rem;
+    }
+
+    .footer-col h4::after {
+        margin: 10px auto 0;
+        width: 40px;
+    }
+
+    .footer-col:hover h4::after {
+        width: 60px;
+    }
+
+    .footer-col a {
+        padding: 5px 0;
+        justify-content: center;
+    }
+
+    .footer-col a::before {
+        display: none;
+    }
+
+    .footer-col a:hover {
+        transform: none;
+        padding-left: 0;
+        color: #81C784;
+    }
+
+    .socials {
+        justify-content: center;
+    }
+
+    .socials a {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+        padding-top: 22px;
+    }
+
+    .footer-bottom p {
+        font-size: 0.8rem;
+    }
+
+    .footer-bottom .socials a {
+        width: 36px;
+        height: 36px;
+        font-size: 0.85rem;
+    }
+
+    .footer-bottom .back-top-link {
+        font-size: 0.8rem;
+        padding: 4px 12px;
+    }
+}
+
+/* ===========================
+   SMALL PHONES (≤ 480px)
+=========================== */
+
+@media (max-width: 480px) {
+
+    footer {
+        padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+        gap: 28px;
+    }
+
+    .footer-brand .logo {
+        font-size: 1.4rem;
+    }
+
+    .footer-brand p {
+        font-size: 0.85rem;
+    }
+
+    .footer-col h4 {
+        font-size: 1rem;
+        margin-bottom: 16px;
+    }
+
+    .footer-col a {
+        font-size: 0.85rem;
+        padding: 4px 0;
+    }
+
+    .socials {
+        gap: 10px;
+    }
+
+    .socials a {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .footer-bottom p {
+        font-size: 0.75rem;
+    }
+
+    .footer-bottom .socials a {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+}
     </style>
 </head>
 <body>
@@ -1460,7 +1913,7 @@
     <!-- ========== NAVIGATION ========== -->
     <nav class="navbar" id="navbar">
         <div class="container">
-            <a href="#" class="logo">JOHN<span class="green">.</span></a>
+            <a href="#" class="logo">Munga visuals<span class="green">.</span></a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#portfolio">Portfolio</a></li>
@@ -1489,27 +1942,23 @@
 
     <!-- ========== HERO ========== -->
     <section class="hero" id="home">
-        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1600&q=80">
-            <source src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4" type="video/mp4" />
-        </video>
+       <div class="hero-bg"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <span class="badge">✦ Award-Winning Visual Storyteller</span>
-            <h1>JOHN <span class="green">DOE</span></h1>
+            <h1>MUNGA <span class="green">VUSUALS.</span></h1>
             <p class="subtitle">Professional Photographer &amp; Cinematic Videographer</p>
             <p class="tagline">"I don't just capture moments. I tell stories."</p>
             <div class="btn-group">
                 <a href="#portfolio" class="btn-primary">View Portfolio <i class="fas fa-arrow-right"></i></a>
                 <a href="#booking" class="btn-secondary">Book a Session <i class="fas fa-calendar"></i></a>
-                <a href="#videos" class="btn-secondary">Watch Showreel <i class="fas fa-play"></i></a>
+                <a href="#videos" class="btn-secondary">Watch Visuals <i class="fas fa-play"></i></a>
             </div>
         </div>
         <div class="hero-social">
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/deniemunga?igsh=NGhlMGg5aGtiNDBu&utm_source=qr" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@munga_47" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.facebook.com/share/1DQhPZ11sz/?mibextid=wwXIfr" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         </div>
         <div class="scroll-indicator">
             <div class="mouse"></div>
@@ -1522,7 +1971,7 @@
         <div class="container">
             <div class="about-grid">
                 <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1618863099277-50d1d4d7a783?w=800&q=80" alt="John Doe - Photographer" loading="lazy" />
+                    <img src="images/munga.jpeg" alt="Munga visuals - Photographer" loading="lazy" />
                     <div class="badge-about"><i class="fas fa-camera" style="color:var(--green);margin-right:8px;"></i> 8+ Years of Vision</div>
                 </div>
                 <div class="about-text">
@@ -1531,13 +1980,13 @@
                     <p>
                         With over 8 years of experience behind the lens, I've had the privilege of
                         telling stories for couples, brands, and visionaries across the globe.
-                        My approach blends technical precision with raw emotion — every frame is
+                        My approach blends technical precision with raw emotion every frame is
                         crafted to resonate.
                     </p>
                     <p>
                         From intimate weddings to high-energy commercial campaigns, I bring a
                         cinematic eye and a relentless commitment to excellence. My work has been
-                        featured in publications, awarded internationally, and trusted by clients
+                        featured in publications, awarded regionally, and trusted by clients
                         who demand nothing less than extraordinary.
                     </p>
                     <div class="about-stats">
@@ -1603,21 +2052,7 @@
         </div>
     </section>
 
-    <!-- ========== EQUIPMENT ========== -->
-    <section id="equipment">
-        <div class="container">
-            <div class="section-header">
-                <span class="label">Gear</span>
-                <h2 class="section-title">Professional <span class="red-text">Equipment</span></h2>
-                <p class="section-subtitle">Top-tier gear for uncompromising quality.</p>
-            </div>
-            <div class="equipment-grid" id="equipmentGrid">
-                <!-- Injected by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== TESTIMONIALS ========== -->
+     <!-- ========== TESTIMONIALS ========== -->
     <section id="testimonials" class="alt-bg">
         <div class="container">
             <div class="section-header">
@@ -1630,23 +2065,17 @@
             </div>
         </div>
     </section>
-
-    <!-- ========== BRANDS ========== -->
-    <section style="padding:60px 0;">
+  
+    <!-- ========== BLOG ========== -->
+    <section id="blog" class="alt-bg">
         <div class="container">
-            <div class="section-header" style="margin-bottom:32px;">
-                <span class="label">Trusted By</span>
-                <h2 class="section-title" style="font-size:clamp(1.4rem,3vw,2.2rem);">Brands &amp; <span class="green-text">Partners</span></h2>
+            <div class="section-header">
+                <span class="label">Journal</span>
+                <h2 class="section-title">Latest <span class="green-text">Stories</span></h2>
+                <p class="section-subtitle">Tips, behind-the-scenes, and reflections from the field.</p>
             </div>
-            <div class="brands-carousel">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=NIKON" alt="Nikon">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=CANON" alt="Canon">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=SONY" alt="Sony">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=DJI" alt="DJI">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=ADOBE" alt="Adobe">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=RED+BULL" alt="Red Bull">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=VOGUE" alt="Vogue">
-                <img src="https://placehold.co/120x60/FFFFFF/2E7D32?text=NAT+GEO" alt="Nat Geo">
+            <div class="blog-grid" id="blogGrid">
+                <!-- Injected by JS -->
             </div>
         </div>
     </section>
@@ -1701,103 +2130,16 @@
                         </button>
                     </form>
                 </div>
-                <div class="booking-info">
-                    <h3>Get in <span class="green-text">Touch</span></h3>
-                    <p>
-                        I'm available for bookings worldwide. Whether it's a destination wedding,
-                        a corporate campaign, or a creative passion project — let's talk.
-                    </p>
-                    <div class="contact-row">
-                        <div class="icon"><i class="fab fa-whatsapp"></i></div>
-                        <div class="text">0717569199 <small>WhatsApp • 24/7</small></div>
-                    </div>
-                    <div class="contact-row">
-                        <div class="icon"><i class="fas fa-envelope"></i></div>
-                        <div class="text">tetranedo47@gmail.com <small>Email</small></div>
-                    </div>
-                    <div class="contact-row">
-                        <div class="icon"><i class="fas fa-phone"></i></div>
-                        <div class="text">0717569199 <small>Call • Direct</small></div>
-                    </div>
-                    <div style="margin-top:24px;">
-                        <a href="https://wa.me/254717569199?text=Hi%20John%2C%20I'd%20like%20to%20book%20a%20session!" target="_blank" class="btn-primary" style="width:100%;justify-content:center;">
-                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-                        </a>
-                    </div>
-                </div>
+             
             </div>
         </div>
     </section>
 
-    <!-- ========== BLOG ========== -->
-    <section id="blog" class="alt-bg">
-        <div class="container">
-            <div class="section-header">
-                <span class="label">Journal</span>
-                <h2 class="section-title">Latest <span class="green-text">Stories</span></h2>
-                <p class="section-subtitle">Tips, behind-the-scenes, and reflections from the field.</p>
-            </div>
-            <div class="blog-grid" id="blogGrid">
-                <!-- Injected by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== FAQ ========== -->
-    <section id="faq">
-        <div class="container">
-            <div class="section-header">
-                <span class="label">FAQ</span>
-                <h2 class="section-title">Frequently Asked <span class="green-text">Questions</span></h2>
-                <p class="section-subtitle">Everything you need to know before booking.</p>
-            </div>
-            <div class="faq-grid" id="faqGrid">
-                <!-- Injected by JS -->
-            </div>
-        </div>
-    </section>
+    
 
     <!-- ========== CONTACT ========== -->
     <section id="contact" class="alt-bg">
         <div class="container">
-            <div class="section-header">
-                <span class="label">Contact</span>
-                <h2 class="section-title">Let's <span class="green-text">Connect</span></h2>
-                <p class="section-subtitle">Have a project in mind? Reach out and let's make it happen.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="contactName">Name</label>
-                            <input type="text" id="contactName" placeholder="Your name" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="contactEmail">Email</label>
-                            <input type="email" id="contactEmail" placeholder="you@example.com" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="contactPhone">Phone</label>
-                            <input type="tel" id="contactPhone" placeholder="+254 700 000 000" />
-                        </div>
-                        <div class="form-group">
-                            <label for="contactService">Service Interested In</label>
-                            <select id="contactService">
-                                <option value="">Select…</option>
-                                <option value="Photography">Photography</option>
-                                <option value="Videography">Videography</option>
-                                <option value="Both">Both</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="contactMessage">Message</label>
-                            <textarea id="contactMessage" placeholder="Tell me about your vision…" required></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
-                            Send Message <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </form>
-                </div>
                 <div class="contact-info">
                     <h3>Reach Out <span class="green-text">Directly</span></h3>
                     <p>
@@ -1828,13 +2170,26 @@
             </div>
         </div>
     </section>
+    <!-- ========== FAQ ========== -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="label">FAQ</span>
+                <h2 class="section-title">Frequently Asked <span class="green-text">Questions</span></h2>
+                <p class="section-subtitle">Everything you need to know before booking.</p>
+            </div>
+            <div class="faq-grid" id="faqGrid">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </section>
 
     <!-- ========== FOOTER ========== -->
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <div class="logo">JOHN<span class="green">.</span></div>
+                    <div class="logo">Munga visuals<span class="green">.</span></div>
                     <p>
                         Award-winning photographer &amp; cinematic videographer.
                         Telling stories that resonate, one frame at a time.
@@ -1855,30 +2210,34 @@
                     <a href="#">Privacy Policy</a>
                     <a href="#">Terms</a>
                 </div>
-                <div class="footer-col">
-                    <h4>Connect</h4>
-                    <a href="#"><i class="fab fa-instagram" style="margin-right:8px;"></i> Instagram</a>
-                    <a href="#"><i class="fab fa-tiktok" style="margin-right:8px;"></i> TikTok</a>
-                    <a href="#"><i class="fab fa-youtube" style="margin-right:8px;"></i> YouTube</a>
-                    <a href="#"><i class="fab fa-facebook-f" style="margin-right:8px;"></i> Facebook</a>
-                    <a href="#"><i class="fab fa-linkedin-in" style="margin-right:8px;"></i> LinkedIn</a>
-                </div>
+           <div class="footer-col">
+    <h4>Connect</h4>
+
+    <div class="socials">
+        <a href="https://www.instagram.com/deniemunga?igsh=NGhlMGg5aGtiNDBu&utm_source=qr" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://www.tiktok.com/@munga_47" target="_blank" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+
+        <a href="https://www.facebook.com/share/1DQhPZ11sz/?mibextid=wwXIfr" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+</div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 John Doe. All rights reserved. Crafted with <i class="fas fa-heart" style="color:var(--red-light);"></i></p>
+                <p>&copy; 2026 Munga visuals. All rights reserved. Crafted with <i class="fas fa-heart" style="color:var(--red-light);"></i></p>
                 <div class="socials">
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                </div>
+       </div>
             </div>
         </div>
     </footer>
 
     <!-- ========== WHATSAPP FLOATING ========== -->
-    <a href="https://wa.me/254717569199?text=Hi%20John%2C%20I'd%20like%20to%20book%20a%20session!" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <a href="https://wa.me/254717569199?text=Hi%20Munga%20visuals%2C%20I'd%20like%20to%20book%20a%20session!" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -1889,299 +2248,297 @@
 
     <!-- ========== JAVASCRIPT ========== -->
     <script>
-        // ===== DATA =====
-        const portfolioData = [
-            { id: 1, title: 'Samantha & James', category: 'wedding', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80',
-                location: 'Nairobi, Kenya' },
-            { id: 2, title: 'Elegance in Monochrome', category: 'portrait', img: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80',
-                location: 'Studio, Nairobi' },
-            { id: 3, title: 'Vogue Editorial', category: 'fashion', img: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80',
-                location: 'London, UK' },
-            { id: 4, title: 'Tech Summit 2025', category: 'corporate', img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80',
-                location: 'Nairobi, Kenya' },
-            { id: 5, title: 'Safari Serenity', category: 'travel', img: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80',
-                location: 'Maasai Mara, Kenya' },
-            { id: 6, title: 'Sunset Wedding', category: 'wedding', img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80',
-                location: 'Diani, Kenya' },
-            { id: 7, title: 'Aerial Cityscape', category: 'drone', img: 'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?w=600&q=80',
-                location: 'Nairobi, Kenya' },
-            { id: 8, title: 'Corporate Gala', category: 'events', img: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80',
-                location: 'KICC, Nairobi' },
-        ];
+      document.addEventListener('DOMContentLoaded', function() {
 
-        const videoData = [
-            { id: 1, title: 'Destination Wedding Film', views: '2.4M', duration: '4:32',
-                img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-            { id: 2, title: 'Commercial: Luxury Brand', views: '1.8M', duration: '2:15',
-                img: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80' },
-            { id: 3, title: 'Music Video: Afrobeat', views: '5.2M', duration: '3:48',
-                img: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80' },
-            { id: 4, title: 'Corporate Documentary', views: '890K', duration: '8:15',
-                img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80' },
-        ];
+    // ========== DATA ==========
+    const portfolioData = [
+        { id: 1, title: 'Samantha & James', category: 'wedding', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80', location: 'Nairobi, Kenya' },
+        { id: 2, title: 'Elegance in Monochrome', category: 'portrait', img: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80', location: 'Studio, Nairobi' },
+        { id: 3, title: 'Vogue Editorial', category: 'fashion', img: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80', location: 'London, UK' },
+        { id: 4, title: 'Tech Summit 2025', category: 'corporate', img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80', location: 'Nairobi, Kenya' },
+        { id: 5, title: 'Safari Serenity', category: 'travel', img: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80', location: 'Maasai Mara, Kenya' },
+        { id: 6, title: 'Sunset Wedding', category: 'wedding', img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80', location: 'Diani, Kenya' },
+        { id: 7, title: 'Aerial Cityscape', category: 'drone', img: 'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?w=600&q=80', location: 'Nairobi, Kenya' },
+        { id: 8, title: 'Corporate Gala', category: 'events', img: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80', location: 'KICC, Nairobi' },
+    ];
 
-        const serviceData = [
-            { icon: 'fa-camera', title: 'Wedding Photography', desc: 'Elegant, timeless coverage of your special day.',
-                price: 'From $1,200' },
-            { icon: 'fa-user', title: 'Portrait Photography', desc: 'Professional headshots and creative portraits.',
-                price: 'From $400' },
-            { icon: 'fa-tag', title: 'Fashion Photography', desc: 'Editorial and commercial fashion shoots.', price: 'From $800' },
-            { icon: 'fa-building', title: 'Corporate Photography', desc: 'Branding, events, and executive portraits.',
-                price: 'From $600' },
-            { icon: 'fa-video', title: 'Wedding Films', desc: 'Cinematic storytelling for your wedding.', price: 'From $1,800' },
-            { icon: 'fa-film', title: 'Commercial Ads', desc: 'High-quality video ads for brands.', price: 'From $2,500' },
-            { icon: 'fa-music', title: 'Music Videos', desc: 'Creative direction and production.', price: 'From $2,000' },
-            { icon: 'fa-drone', title: 'Drone Videography', desc: 'Stunning aerial footage for any project.',
-                price: 'From $500' },
-        ];
+    const videoData = [
+        { id: 1, title: 'Destination Wedding Film', views: '2.4M', duration: '4:32', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { id: 2, title: 'Commercial: Luxury Brand', views: '1.8M', duration: '2:15', img: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80' },
+        { id: 3, title: 'Music Video: Afrobeat', views: '5.2M', duration: '3:48', img: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80' },
+        { id: 4, title: 'Corporate Documentary', views: '890K', duration: '8:15', img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80' },
+    ];
 
-        const equipmentData = [
-            { icon: 'fa-camera', name: 'Sony A7IV', desc: 'Full-frame mirrorless' },
-            { icon: 'fa-camera', name: 'Canon R5', desc: '8K cinema camera' },
-            { icon: 'fa-drone', name: 'DJI Mavic 3', desc: '4K drone' },
-            { icon: 'fa-camera-retro', name: 'Sigma Art Lenses', desc: 'Prime & zoom' },
-            { icon: 'fa-lightbulb', name: 'Godox Lights', desc: 'Studio & portable' },
-            { icon: 'fa-microphone', name: 'Rode Wireless Pro', desc: 'Wireless audio' },
-            { icon: 'fa-video', name: 'DJI RS4', desc: 'Gimbal stabilizer' },
-            { icon: 'fa-cogs', name: 'Accessories', desc: 'Filters, cages, & more' },
-        ];
+    const serviceData = [
+        { icon: 'fa-camera', title: 'Wedding Photography', desc: 'Elegant, timeless coverage of your special day.', price: 'From $1,200' },
+        { icon: 'fa-user', title: 'Portrait Photography', desc: 'Professional headshots and creative portraits.', price: 'From $400' },
+        { icon: 'fa-tag', title: 'Fashion Photography', desc: 'Editorial and commercial fashion shoots.', price: 'From $800' },
+        { icon: 'fa-building', title: 'Corporate Photography', desc: 'Branding, events, and executive portraits.', price: 'From $600' },
+        { icon: 'fa-video', title: 'Wedding Films', desc: 'Cinematic storytelling for your wedding.', price: 'From $1,800' },
+        { icon: 'fa-film', title: 'Commercial Ads', desc: 'High-quality video ads for brands.', price: 'From $2,500' },
+        { icon: 'fa-music', title: 'Music Videos', desc: 'Creative direction and production.', price: 'From $2,000' },
+        { icon: 'fa-drone', title: 'Drone Videography', desc: 'Stunning aerial footage for any project.', price: 'From $500' },
+    ];
 
-        const testimonialData = [
-            { name: 'Sarah M.', role: 'Bride', quote: 'John captured our wedding with such emotion and artistry. Every time we watch our film, we relive the magic. Absolutely incredible.', stars: 5,
-                img: 'https://images.unsplash.com/photo-1494790108372-be9c29b29330?w=100&q=80' },
-            { name: 'Michael K.', role: 'CEO, TechCorp', quote: 'The corporate video John produced for us elevated our brand to a whole new level. His professionalism and creative eye are unmatched.', stars: 5,
-                img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80' },
-            { name: 'Amina W.', role: 'Fashion Designer', quote: 'Working with John on our lookbook was a dream. He understood our vision perfectly and brought it to life with stunning imagery.', stars: 5,
-                img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80' },
-        ];
+    const blogData = [
+        { title: '10 Tips for Stunning Wedding Photography', meta: 'Photography • 5 min read', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80', excerpt: 'From lighting to candid moments — master the art of wedding storytelling.' },
+        { title: 'Behind the Scenes: Commercial Shoot', meta: 'Videography • 4 min read', img: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80', excerpt: 'A glimpse into the making of a high-end commercial campaign.' },
+        { title: 'Why Drone Videography is a Game-Changer', meta: 'Drone • 3 min read', img: 'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?w=600&q=80', excerpt: 'Aerial perspectives that transform the way we tell stories.' },
+    ];
 
-        const blogData = [{
-            title: '10 Tips for Stunning Wedding Photography',
-            meta: 'Photography • 5 min read',
-            img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80',
-            excerpt: 'From lighting to candid moments — master the art of wedding storytelling.'
-        }, {
-            title: 'Behind the Scenes: Commercial Shoot',
-            meta: 'Videography • 4 min read',
-            img: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80',
-            excerpt: 'A glimpse into the making of a high-end commercial campaign.'
-        }, {
-            title: 'Why Drone Videography is a Game-Changer',
-            meta: 'Drone • 3 min read',
-            img: 'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?w=600&q=80',
-            excerpt: 'Aerial perspectives that transform the way we tell stories.'
-        }, ];
+    const faqData = [
+        { q: 'How far in advance should I book?', a: 'I recommend booking at least 2–3 months in advance for weddings and 2–4 weeks for portrait or corporate shoots. For destination projects, please reach out as early as possible.' },
+        { q: 'Do you travel for shoots?', a: 'Yes! I am available for projects worldwide. Travel fees apply depending on the destination, and I\'m happy to provide a custom quote.' },
+        { q: 'What is your turnaround time?', a: 'For photography, you\'ll receive a preview within 48 hours and the full gallery within 2 weeks. Video projects typically take 4–6 weeks depending on the scope.' },
+        { q: 'Do I own the rights to the images?', a: 'Yes, you receive full print and digital rights for personal use. Commercial usage rights can be negotiated separately.' },
+        { q: 'What happens if the weather is bad?', a: 'I always have a backup plan. We can reschedule, move to an indoor location, or embrace the moody weather for dramatic shots.' },
+    ];
 
-        const faqData = [
-            { q: 'How far in advance should I book?', a: 'I recommend booking at least 2–3 months in advance for weddings and 2–4 weeks for portrait or corporate shoots. For destination projects, please reach out as early as possible.' },
-            { q: 'Do you travel for shoots?', a: 'Yes! I am available for projects worldwide. Travel fees apply depending on the destination, and I\'m happy to provide a custom quote.' },
-            { q: 'What is your turnaround time?', a: 'For photography, you\'ll receive a preview within 48 hours and the full gallery within 2 weeks. Video projects typically take 4–6 weeks depending on the scope.' },
-            { q: 'Do I own the rights to the images?', a: 'Yes, you receive full print and digital rights for personal use. Commercial usage rights can be negotiated separately.' },
-            { q: 'What happens if the weather is bad?', a: 'I always have a backup plan. We can reschedule, move to an indoor location, or embrace the moody weather for dramatic shots.' },
-        ];
+    // ========== RENDER FUNCTIONS ==========
 
-        // ===== RENDER FUNCTIONS =====
-        function renderPortfolio(filter = 'all') {
-            const grid = document.getElementById('portfolioGrid');
-            const items = filter === 'all' ? portfolioData : portfolioData.filter(p => p.category === filter);
-            grid.innerHTML = items.map(p => `
-                <div class="portfolio-item" data-category="${p.category}">
-                    <img src="${p.img}" alt="${p.title}" loading="lazy" />
-                    <div class="info">
-                        <h3>${p.title}</h3>
-                        <p>${p.location}</p>
-                        <span class="cat-tag">${p.category.charAt(0).toUpperCase() + p.category.slice(1)}</span>
-                    </div>
+    function renderPortfolio(filter = 'all') {
+        const grid = document.getElementById('portfolioGrid');
+        if (!grid) return;
+        const items = filter === 'all' ? portfolioData : portfolioData.filter(p => p.category === filter);
+        grid.innerHTML = items.map(p => `
+            <div class="portfolio-item" data-category="${p.category}">
+                <img src="${p.img}" alt="${p.title}" loading="lazy" />
+                <div class="info">
+                    <h3>${p.title}</h3>
+                    <p>${p.location}</p>
+                    <span class="cat-tag">${p.category.charAt(0).toUpperCase() + p.category.slice(1)}</span>
                 </div>
-            `).join('');
-        }
+            </div>
+        `).join('');
+    }
 
-        function renderVideos() {
-            const grid = document.getElementById('videoGrid');
-            grid.innerHTML = videoData.map(v => `
-                <div class="video-card">
-                    <div class="thumb">
-                        <img src="${v.img}" alt="${v.title}" loading="lazy" />
-                        <div class="play-btn"><i class="fas fa-play"></i></div>
-                    </div>
-                    <div class="info">
-                        <h3>${v.title}</h3>
-                        <div class="meta"><span><i class="fas fa-eye"></i> ${v.views}</span><span><i class="fas fa-clock"></i> ${v.duration}</span></div>
-                    </div>
+    function renderVideos() {
+        const grid = document.getElementById('videoGrid');
+        if (!grid) return;
+        grid.innerHTML = videoData.map(v => `
+            <div class="video-card">
+                <div class="thumb">
+                    <img src="${v.img}" alt="${v.title}" loading="lazy" />
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
                 </div>
-            `).join('');
-        }
-
-        function renderServices() {
-            const grid = document.getElementById('servicesGrid');
-            grid.innerHTML = serviceData.map(s => `
-                <div class="service-card">
-                    <div class="icon"><i class="fas ${s.icon}"></i></div>
-                    <h3>${s.title}</h3>
-                    <p>${s.desc}</p>
-                    <div class="price">${s.price}</div>
+                <div class="info">
+                    <h3>${v.title}</h3>
+                    <div class="meta"><span><i class="fas fa-eye"></i> ${v.views}</span><span><i class="fas fa-clock"></i> ${v.duration}</span></div>
                 </div>
-            `).join('');
-        }
+            </div>
+        `).join('');
+    }
 
-        function renderEquipment() {
-            const grid = document.getElementById('equipmentGrid');
-            grid.innerHTML = equipmentData.map(e => `
-                <div class="equipment-item">
-                    <div class="icon"><i class="fas ${e.icon}"></i></div>
-                    <h4>${e.name}</h4>
-                    <p>${e.desc}</p>
+    function renderServices() {
+        const grid = document.getElementById('servicesGrid');
+        if (!grid) return;
+        grid.innerHTML = serviceData.map(s => `
+            <div class="service-card">
+                <div class="icon"><i class="fas ${s.icon}"></i></div>
+                <h3>${s.title}</h3>
+                <p>${s.desc}</p>
+                <div class="price">${s.price}</div>
+            </div>
+        `).join('');
+    }
+
+    function renderBlog() {
+        const grid = document.getElementById('blogGrid');
+        if (!grid) return;
+        grid.innerHTML = blogData.map(b => `
+            <div class="blog-card">
+                <img src="${b.img}" alt="${b.title}" loading="lazy" />
+                <div class="content">
+                    <div class="meta">${b.meta}</div>
+                    <h3>${b.title}</h3>
+                    <p>${b.excerpt}</p>
                 </div>
-            `).join('');
-        }
+            </div>
+        `).join('');
+    }
 
-        function renderTestimonials() {
-            const grid = document.getElementById('testimonialGrid');
-            grid.innerHTML = testimonialData.map(t => `
-                <div class="testimonial-card">
-                    <div class="stars">${'★'.repeat(t.stars)}</div>
-                    <blockquote>"${t.quote}"</blockquote>
-                    <div class="author">
-                        <img src="${t.img}" alt="${t.name}" loading="lazy" />
-                        <div><div class="name">${t.name}</div><div class="role">${t.role}</div></div>
-                    </div>
+    function renderFAQ() {
+        const grid = document.getElementById('faqGrid');
+        if (!grid) return;
+        grid.innerHTML = faqData.map((f, i) => `
+            <div class="faq-item">
+                <div class="question" data-index="${i}">
+                    <span>${f.q}</span>
+                    <span class="icon"><i class="fas fa-chevron-down"></i></span>
                 </div>
-            `).join('');
-        }
-
-        function renderBlog() {
-            const grid = document.getElementById('blogGrid');
-            grid.innerHTML = blogData.map(b => `
-                <div class="blog-card">
-                    <img src="${b.img}" alt="${b.title}" loading="lazy" />
-                    <div class="content">
-                        <div class="meta">${b.meta}</div>
-                        <h3>${b.title}</h3>
-                        <p>${b.excerpt}</p>
-                    </div>
+                <div class="answer">
+                    <p>${f.a}</p>
                 </div>
-            `).join('');
+            </div>
+        `).join('');
+    }
+
+    // ========== FAQ TOGGLE (Event Delegation) ==========
+    document.getElementById('faqGrid')?.addEventListener('click', function(e) {
+        const question = e.target.closest('.question');
+        if (!question) return;
+        const answer = question.nextElementSibling;
+        const icon = question.querySelector('.icon');
+        const isOpen = answer.classList.contains('open');
+        // Close all others
+        document.querySelectorAll('.faq-item .answer').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-item .icon').forEach(i => i.classList.remove('open'));
+        if (!isOpen) {
+            answer.classList.add('open');
+            icon.classList.add('open');
         }
+    });
 
-        function renderFAQ() {
-            const grid = document.getElementById('faqGrid');
-            grid.innerHTML = faqData.map((f, i) => `
-                <div class="faq-item">
-                    <div class="question" data-index="${i}">
-                        <span>${f.q}</span>
-                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="answer">
-                        <p>${f.a}</p>
-                    </div>
-                </div>
-            `).join('');
-
-            // FAQ toggle
-            document.querySelectorAll('.faq-item .question').forEach(q => {
-                q.addEventListener('click', function() {
-                    const answer = this.nextElementSibling;
-                    const icon = this.querySelector('.icon');
-                    const isOpen = answer.classList.contains('open');
-                    document.querySelectorAll('.faq-item .answer').forEach(a => a.classList.remove('open'));
-                    document.querySelectorAll('.faq-item .icon').forEach(i => i.classList.remove('open'));
-                    if (!isOpen) {
-                        answer.classList.add('open');
-                        icon.classList.add('open');
-                    }
-                });
-            });
+    // ========== PORTFOLIO FILTER ==========
+    document.getElementById('filterButtons')?.addEventListener('click', function(e) {
+        if (e.target.tagName === 'BUTTON') {
+            document.querySelectorAll('#filterButtons button').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            renderPortfolio(e.target.dataset.filter);
         }
+    });
 
-        // ===== FILTER LOGIC =====
-        document.getElementById('filterButtons').addEventListener('click', function(e) {
-            if (e.target.tagName === 'BUTTON') {
-                document.querySelectorAll('#filterButtons button').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                renderPortfolio(e.target.dataset.filter);
+    // ========== NAVBAR SCROLL ==========
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar?.classList.toggle('scrolled', window.scrollY > 60);
+        const backTop = document.getElementById('backTop');
+        backTop?.classList.toggle('visible', window.scrollY > 500);
+    });
+
+    // ========== HAMBURGER MENU ==========
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger?.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileNav.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-nav a, .mobile-nav .book-btn-mobile').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger?.classList.remove('active');
+            mobileNav?.classList.remove('open');
+        });
+    });
+
+    // ========== BACK TO TOP ==========
+    document.getElementById('backTop')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ========== BOOKING FORM ==========
+    document.getElementById('bookingForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('bookName').value.trim();
+        const email = document.getElementById('bookEmail').value.trim();
+        const phone = document.getElementById('bookPhone').value.trim();
+        const service = document.getElementById('bookService').value;
+        const date = document.getElementById('bookDate').value;
+        const message = document.getElementById('bookMessage').value.trim();
+        const msg = `Booking Request%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AService: ${service}%0ADate: ${date}%0AMessage: ${message}`;
+        window.open(`https://wa.me/254717569199?text=${msg}`, '_blank');
+    });
+
+    // ========== CONTACT FORM ==========
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const phone = document.getElementById('contactPhone').value.trim();
+        const service = document.getElementById('contactService').value;
+        const message = document.getElementById('contactMessage').value.trim();
+        const msg = `Contact Inquiry%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AService: ${service}%0AMessage: ${message}`;
+        window.open(`https://wa.me/254717569199?text=${msg}`, '_blank');
+    });
+
+    // ========== INITIAL RENDER ==========
+    renderPortfolio('all');
+    renderVideos();
+    renderServices();
+    renderBlog();
+    renderFAQ();
+
+    // ========== SCROLL REVEAL ANIMATIONS (Intersection Observer) ==========
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
             }
         });
+    }, { threshold: 0.1 });
 
-        // ===== NAVBAR SCROLL =====
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 60);
-            const backTop = document.getElementById('backTop');
-            backTop.classList.toggle('visible', window.scrollY > 500);
+    document.querySelectorAll('.portfolio-item, .video-card, .service-card, .blog-card')
+        .forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            observer.observe(el);
         });
 
-        // ===== HAMBURGER =====
-        const hamburger = document.getElementById('hamburger');
-        const mobileNav = document.getElementById('mobileNav');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            mobileNav.classList.toggle('open');
+    console.log('🎬 Dennis Irungu — Portfolio JS loaded successfully.');
+});
+// ========== TESTIMONIALS DATA ==========
+const testimonialData = [
+    {
+        name: 'Sarah Mwangi.',
+        role: 'Bride',
+        quote: 'Munga visuals captured our wedding with such emotion and artistry. Every time we watch our film, we relive the magic. Absolutely incredible.',
+        stars: 5,
+    },
+    {
+        name: 'Stiki K.',
+        role: 'CEO, Stiki Events Kenya.',
+        quote: 'The corporate video Munga visuals produced for us elevated our brand to a whole new level. His professionalism and creative eye are unmatched.',
+        stars: 5,
+    },
+    {
+        name: 'Amina Waiguru.',
+        role: 'Fashion Designer',
+        quote: 'Working with Munga visuals on our lookbook was a dream. He understood our vision perfectly and brought it to life with stunning imagery.',
+        stars: 5,
+    }
+];
+
+// ========== RENDER TESTIMONIALS ==========
+function renderTestimonials() {
+    const grid = document.getElementById('testimonialGrid');
+    if (!grid) return;
+
+    grid.innerHTML = testimonialData.map(t => `
+        <div class="testimonial-card">
+            <div class="stars">${'★'.repeat(t.stars)}</div>
+            <blockquote>"${t.quote}"</blockquote>
+            <div class="author">
+                <div>
+                    <div class="name">${t.name}</div>
+                    <div class="role">${t.role}</div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ========== CALL IT WHEN DOM IS READY ==========
+document.addEventListener('DOMContentLoaded', function() {
+    renderTestimonials();
+
+    // Optional: Add scroll‑reveal animation for testimonial cards
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
         });
-        document.querySelectorAll('.mobile-nav a, .mobile-nav .book-btn-mobile').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                mobileNav.classList.remove('open');
-            });
-        });
+    }, { threshold: 0.1 });
 
-        // ===== BACK TO TOP =====
-        document.getElementById('backTop').addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // ===== BOOKING FORM =====
-        document.getElementById('bookingForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('bookName').value.trim();
-            const email = document.getElementById('bookEmail').value.trim();
-            const phone = document.getElementById('bookPhone').value.trim();
-            const service = document.getElementById('bookService').value;
-            const date = document.getElementById('bookDate').value;
-            const message = document.getElementById('bookMessage').value.trim();
-            const msg = `Booking Request%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AService: ${service}%0ADate: ${date}%0AMessage: ${message}`;
-            window.open(`https://wa.me/254717569199?text=${msg}`, '_blank');
-        });
-
-        // ===== CONTACT FORM =====
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('contactName').value.trim();
-            const email = document.getElementById('contactEmail').value.trim();
-            const phone = document.getElementById('contactPhone').value.trim();
-            const service = document.getElementById('contactService').value;
-            const message = document.getElementById('contactMessage').value.trim();
-            const msg = `Contact Inquiry%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AService: ${service}%0AMessage: ${message}`;
-            window.open(`https://wa.me/254717569199?text=${msg}`, '_blank');
-        });
-
-        // ===== INIT =====
-        renderPortfolio('all');
-        renderVideos();
-        renderServices();
-        renderEquipment();
-        renderTestimonials();
-        renderBlog();
-        renderFAQ();
-
-        // ===== SMOOTH REVEAL ON SCROLL (Intersection Observer) =====
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.portfolio-item, .video-card, .service-card, .testimonial-card, .blog-card, .equipment-item')
-            .forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(30px)';
-                el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-                observer.observe(el);
-            });
-
-        console.log('🎬 John Doe — Premium Portfolio loaded.');
+    document.querySelectorAll('.testimonial-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+        observer.observe(el);
+    });
+});
     </script>
 </body>
 </html>
